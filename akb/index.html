@@ -141,18 +141,18 @@ fbq('track', 'ViewContent', {content_name:'АКБ Yulongne LiFePO4 12,8 В 100 �
 </div></header>
 
 <div class="hero"><div class="wrap">
-  <img src="../img/akb-yulongne-1.jpg" alt="LiFePO4 акумулятор Yulongne 12,8 В 100 А·год">
+  <img id="heroImg" src="../img/akb-yulongne-1.jpg" alt="LiFePO4 акумулятор Yulongne 12,8 В 100 А·год">
   <div>
-    <h1>LiFePO4 акумулятор<br><span>12,8 В 100 А·год</span></h1>
+    <h1 id="heroH">LiFePO4 акумулятор<br><span>12,8 В 100 А·год</span></h1>
     <span class="stk in">✓ Є в наявності</span>
-    <p class="lead">1280 Вт·год: холодильник, роутер і світло працюють ≈7 годин. Для інвертора, ДБЖ, котла чи роутера. Для 24 В інвертора — один ZOD 25,6 В або пара по 12 В.</p>
+    <p class="lead" id="heroL">1280 Вт·год: холодильник, роутер і світло працюють ≈7 годин. Для інвертора, ДБЖ, котла чи роутера. Для 24 В інвертора — один ZOD 25,6 В або пара по 12 В.</p>
     <ul class="badges"><li>Оплата при отриманні</li><li>Гарантія</li><li>Нова пошта 1–2 дні</li></ul>
     <div class="offers">
       <button class="offer" type="button" data-o="1"><span class="ol"><b>1 акумулятор 12 В</b><small>для 12 В інвертора, ДБЖ або котла</small></span><span class="p">12 040 ₴</span></button>
       <button class="offer" type="button" data-o="zod"><span class="ol"><span class="tag">Вигідно для 24 В</span><b>1 ZOD на 24 В, 2,56 кВт·год</b><small>замість пари по 12 В · <b style="color:var(--brand)">економія 4 590 ₴</b></small></span><span class="p">18 990 ₴</span></button>
       <button class="offer on" type="button" data-o="2"><span class="ol"><b>Пара 12 В для 24 В</b><small>2 шт, 2,56 кВт·год · <b style="color:var(--brand)">економія 500 ₴</b></small></span><span class="p">23 580 ₴</span></button>
     </div>
-    <a class="btn btn-sun btn-block" href="#order" data-c="hero">Замовити з оплатою при отриманні</a>
+    <a class="btn btn-sun btn-block" href="#order" data-c="hero" id="heroB">Замовити з оплатою при отриманні</a>
     <a href="#all" data-c="others" style="display:block;text-align:center;margin-top:10px;color:var(--brand);font-weight:700">Інші моделі, в наявності від 12 040 ₴ ↓</a>
   </div>
 </div></div>
@@ -585,6 +585,17 @@ fbq('track', 'ViewContent', {content_name:'АКБ Yulongne LiFePO4 12,8 В 100 �
     if(o === 'zod'){ q = 1; setM('zod'); } else { q = +o; setM('yulongne'); }
     ev('akb_offer_' + o);
   }); });
+  // Прийшли з реклами про ZOD (?src=..zod.. або #zod): перший екран = та сама картинка-порівняння, що в рекламі
+  if(/zod/i.test(src()) || location.hash === '#zod'){
+    var hi = document.getElementById('heroImg');
+    hi.src = '../img/akb-zod-porivnyannya.jpg'; hi.alt = 'Два акумулятори по 12 В за 23 580 ₴ або один LiFePO4 на 24 В за 18 990 ₴';
+    document.getElementById('heroH').innerHTML = 'Один LiFePO4 на 24 В<br><span>замість двох по 12 В</span>';
+    document.getElementById('heroL').textContent = 'Та сама ємність 2560 Вт·год, а дешевше на 4 590 ₴. Один корпус, без перемичок. Холодильник, роутер і світло ≈14 годин.';
+    document.getElementById('heroB').textContent = 'Замовити за 18 990 ₴, оплата при отриманні';
+    document.querySelector('.offer[data-o="zod"]').click();
+    if(location.hash === '#zod'){ history.replaceState(null, '', location.pathname + location.search); window.scrollTo(0, 0); window.addEventListener('load', function(){ window.scrollTo(0, 0); }); }
+    ev('akb_zod_landing');
+  }
   document.querySelectorAll('[data-q]').forEach(function(b){
     b.addEventListener('click', function(){ setQ(+b.dataset.q); ev('akb_qty_' + b.dataset.q); });
   });
