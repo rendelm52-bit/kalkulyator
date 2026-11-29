@@ -154,7 +154,7 @@ fbq('track', 'PageView');
   .ask{margin-top:10px; text-align:center; font-size:13px; color:var(--text-dim)}
   .ask-btns{display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; margin-top:6px}
   .ask-btns a{display:block; padding:10px 4px; border-radius:8px; color:#fff; text-decoration:none; font-weight:650; font-size:14px; text-align:center}
-  .ask-btns .ab-viber{background:#7360f2} .ask-btns .ab-tg{background:#229ed9} .ask-btns .ab-call{background:#1f9d55}
+  .ask-btns .ab-viber{background:#7360f2} .ask-btns-2{grid-template-columns:1fr 1fr} .ask-q{font-weight:650; margin-bottom:8px} .ab-main{display:block; padding:13px 6px; border-radius:10px; background:#7360f2; color:#fff; text-decoration:none; font-weight:700; font-size:16px; text-align:center} .cheaper{margin-top:8px; font-size:13.5px; opacity:.9} .ask-btns .ab-tg{background:#229ed9} .ask-btns .ab-call{background:#1f9d55}
   .lock-link{display:block; margin-top:8px; padding:9px 10px; border-radius:8px; background:var(--panel-2); border:1px dashed var(--accent); color:var(--accent); text-decoration:none; font-size:14px; font-weight:600; text-align:center}
   .brandbar{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 0 12px}
   .brandbar .logo{display:flex; align-items:center; gap:8px; text-decoration:none; color:var(--text)}
@@ -221,7 +221,7 @@ fbq('track', 'PageView');
   </div>
   <header>
     <h2 style="font-size:17px; margin:0 0 6px">Який комплект потрібен саме вам?</h2>
-    <p>Відмітьте прилади, які мають працювати без світла, і одразу самі побачите орієнтовний комплект, ціну й скільки годин він протримає. Без дзвінків і без номера телефону.</p>
+    <p>Відмітьте прилади, які мають працювати без світла, і одразу самі побачите орієнтовний комплект, ціну й скільки годин він протримає. Займе пів хвилини.</p>
   </header>
 
   <section>
@@ -230,8 +230,8 @@ fbq('track', 'PageView');
   </section>
 
   <section>
-    <h2>Автономність: <span class="range-value" id="hoursLabel">4 год</span></h2>
-    <input type="range" id="hoursRange" min="0.5" max="24" step="0.5" value="4">
+    <h2>Автономність: <span class="range-value" id="hoursLabel">8 год</span></h2>
+    <input type="range" id="hoursRange" min="0.5" max="24" step="0.5" value="8">
   </section>
 
   <section>
@@ -483,7 +483,7 @@ function leadSource(){
   try { return new URLSearchParams(location.search).get('src') || 'невідомо'; } catch(e){ return 'невідомо'; }
 }
 
-let batteryDoD = 0.9, batteryTypeName = 'LiFePO4', systemVoltage = 24, hours = 4;
+let batteryDoD = 0.9, batteryTypeName = 'LiFePO4', systemVoltage = 24, hours = 8;
 let lastResult = null;
 let chosenKit = null; // комплект, який людина сама обрала в «Наші комплекти»
 const tg = window.Telegram ? window.Telegram.WebApp : null;
@@ -542,10 +542,10 @@ function trustBox(){
   return `<div class="trust"><div class="tr-row">🛠 Своя бригада в Києві · 💳 Оплата при отриманні · 🛡 Гарантія</div>
     <a href="home/?src=calc_result#trust" data-site="result">👥 Хто ми і як працюємо →</a></div>`;
 }
-function askBtns(){
-  return `<div class="ask">Не хочете лишати номер? Напишіть або подзвоніть — відповімо одразу:
-    <div class="ask-btns">
-      <a class="ab-viber" href="viber://chat?number=%2B${BIZ_PHONE}" data-ask="viber">Viber</a>
+function askBtns(q){
+  return `<div class="ask"><div class="ask-q">${q || '❓ Підійде до вашого котла чи насоса? Напишіть марку у Viber — перевіримо й чесно скажемо.'}</div>
+    <a class="ab-main" href="viber://chat?number=%2B${BIZ_PHONE}" data-ask="viber">Написати у Viber</a>
+    <div class="ask-btns ask-btns-2">
       <a class="ab-tg" href="https://t.me/+${BIZ_PHONE}" target="_blank" rel="noopener" data-ask="telegram">Telegram</a>
       <a class="ab-call" href="tel:+${BIZ_PHONE}" data-ask="call">📞 Дзвінок</a>
     </div></div>`;
@@ -666,6 +666,10 @@ function recalc(){
   const isPart = have !== 'none';
   let kitHtml;
   if(kit){
+    const ASKQ = have === 'inverter' ? '❓ Підійде до вашого інвертора? Скиньте фото наклейки у Viber — перевіримо й чесно скажемо.'
+               : have === 'battery' ? '❓ Підійде до вашого акумулятора? Скиньте фото наклейки у Viber — перевіримо й чесно скажемо.' : '';
+    const cheap = isPart ? null : KITS.filter(k => avail(k) && k.price < kit.price && k.inverter_w >= inverterSize).sort((a, b) => a.price - b.price)[0];
+    const cheapHours = cheap ? Math.floor((cheap.battery_wh * KIT_DOD * INVERTER_EFF / totalAvg) * 2) / 2 : 0;
     const kitHours = kit.battery_wh ? Math.floor((kit.battery_wh * KIT_DOD * INVERTER_EFF / totalAvg) * 2) / 2 : 0;
     if(isPart){
       kitHtml = `
@@ -677,10 +681,11 @@ function recalc(){
       <div class="kit-note">${have === 'inverter'
         ? `З вашим інвертором прилади пропрацюють близько ${kitHours.toLocaleString('uk-UA')} год без світла. Яку напругу (24 чи 48 В) підтримує ваш інвертор, уточнимо на дзвінку.`
         : `Потужності вистачить на всі ваші прилади. Інвертор на 48 В; якщо ваш акумулятор 12 чи 24 В, підберемо інший варіант на дзвінку.`} Оплата при отриманні.</div>
+      ${cheap ? `<div class="cheaper">💡 Дешевше: ${cheap.name} — <b>${cheap.price.toLocaleString('uk-UA')} грн</b>, але прилади пропрацюють лише ≈${cheapHours.toLocaleString('uk-UA')} год.</div>` : ''}
       <div class="works">${devicesShort.map(n => `<span>✓ ${n}</span>`).join('')}</div>
       ${specsHtml(kit.name)}
+      ${askBtns(ASKQ)}
       <a class="lock-link" href="#contactsSection" data-lock="1">🔒 Зафіксувати цю ціну на 3 дні — безкоштовно ↓</a>
-      ${askBtns()}
       ${trustBox()}
       <div class="honest">Підбір навскидку. Перевіримо сумісність з тим, що у вас уже є, і чесно скажемо, якщо підійде дешевший варіант.</div>
     </div>`;
@@ -695,10 +700,11 @@ function recalc(){
       <div class="kit-note">${kitHours >= hours
         ? `Ваші прилади пропрацюють близько ${kitHours.toLocaleString('uk-UA')} год без світла.`
         : `Ваші прилади пропрацюють близько ${kitHours.toLocaleString('uk-UA')} год. Для ${hours} год додамо акумулятор — підкажемо на дзвінку.`} Оплата при отриманні.</div>
+      ${cheap ? `<div class="cheaper">💡 Дешевше: ${cheap.name} — <b>${cheap.price.toLocaleString('uk-UA')} грн</b>, але прилади пропрацюють лише ≈${cheapHours.toLocaleString('uk-UA')} год.</div>` : ''}
       <div class="works">${devicesShort.map(n => `<span>✓ ${n}</span>`).join('')}</div>
       ${specsHtml(kit.name)}
+      ${askBtns(ASKQ)}
       <a class="lock-link" href="#contactsSection" data-lock="1">🔒 Зафіксувати цю ціну на 3 дні — безкоштовно ↓</a>
-      ${askBtns()}
       ${trustBox()}
       <div class="honest">Це підбір навскидку, не остаточна ціна. Є й інші комплекти: від ${Math.min(...KITS.filter(avail).map(x=>x.price)).toLocaleString('uk-UA')} до ${Math.max(...KITS.filter(avail).map(x=>x.price)).toLocaleString('uk-UA')} грн. Чесно скажемо, якщо вам вистачить меншого, або підберемо потужніше. <a href="#kitsSection">Усі комплекти ↓</a></div>
     </div>`;
