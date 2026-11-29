@@ -801,6 +801,8 @@ function fireCalcResult(){
 // Під неї в Facebook створюється окрема конверсія для оптимізації й аудиторія для ретаргетингу.
 let seriousFired = false;
 function fireSerious(how){
+  // Перехід на сайт більше не рахуємо (29.11): найчастіша й найменш цінна дія, FB вчився шукати «туристів»
+  if(how === 'site') return;
   if(seriousFired || !calcResultFired) return;
   seriousFired = true;
   try { if(window.fbq) fbq('trackCustom', 'SeriousInterest', { method: how, content_name: (lastResult && lastResult.kit) || '', value: (lastResult && lastResult.kit_price) || 0, currency: 'UAH' }); } catch(e){}
