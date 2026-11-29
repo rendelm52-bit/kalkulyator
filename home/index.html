@@ -109,6 +109,8 @@
   .kit.best{border:2px solid var(--brand)}
   .kit .tag.tag-out{background:#eef0f2; color:var(--ink-2); border:1px dashed #b8c0c8; font-weight:600}
   .kit.out img{opacity:.8}
+  .more-kits{grid-column:1/-1; display:block; width:100%; margin-top:4px; padding:14px; border-radius:12px; border:2px solid var(--accent, #0b6e4f); background:#fff; color:var(--accent, #0b6e4f); font-weight:700; font-size:16px; cursor:pointer}
+  .kits .kit.hid{display:none}
   .kit img{width:100%; aspect-ratio:1/1; object-fit:contain; background:#fff; display:block; border-bottom:1px solid var(--line)}
   .kit .body{padding:18px; display:flex; flex-direction:column; flex:1}
   .kit .tag{align-self:flex-start; font-size:12px; font-weight:700; background:var(--brand); color:#fff; border-radius:6px; padding:3px 8px; margin-bottom:8px}
@@ -639,6 +641,32 @@ document.addEventListener('click', function(e){
   </div>
 </section>
 
+<section id="trust">
+  <div class="wrap">
+    <h2>Чому з нами спокійно</h2>
+    <p class="sub">&nbsp;</p>
+    <div class="why">
+      <div class="card"><div class="ico">💳</div><div><h3>Оплата при отриманні</h3><p>Лише невелика передоплата. Основну суму платите на пошті: відкриваєте посилку, перевіряєте й тільки тоді доплачуєте.</p></div></div>
+      <div class="card"><div class="ico">🛡️</div><div><h3>Гарантія</h3><p>На інвертор і акумулятор. Якщо щось не так, вирішуємо питання самі, без вашої біганини.</p></div></div>
+      <div class="card"><div class="ico">🔧</div><div><h3>Своя бригада в Києві</h3><p>Монтаж під ключ: підключення до щитка, налаштування, пояснимо, як користуватись.</p></div></div>
+      <div class="card"><div class="ico">🧮</div><div><h3>Підбір під ваші прилади</h3><p>Не продаємо «найдорожче». Скажемо чесно, якщо вам вистачить меншого комплекту.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="buy">
+  <div class="wrap">
+    <h2>Як проходить покупка</h2>
+    <p class="sub">Мінімум ризику: невелика передоплата, а основну суму платите на пошті, коли побачили комплект.</p>
+    <div class="steps">
+      <div class="step"><h3>Розрахунок</h3><p>Самі відмічаєте прилади в калькуляторі й одразу бачите орієнтовний комплект і ціну. Або пишете нам.</p></div>
+      <div class="step"><h3>Дзвінок</h3><p>Роман уточнює, що має працювати, просить фото щитка й підтверджує, що комплект точно підходить.</p></div>
+      <div class="step"><h3>Доставка</h3><p>Нова пошта по всій Україні. Перевіряєте на відділенні й оплачуєте решту при отриманні.</p></div>
+      <div class="step"><h3>Монтаж</h3><p>По Києву й області наша бригада підключає під ключ до вашого щитка.</p></div>
+    </div>
+  </div>
+</section>
+
 <section id="parts">
   <div class="wrap">
     <h2>Інвертори та акумулятори окремо</h2>
@@ -816,18 +844,6 @@ document.addEventListener('click', function(e){
   </div>
 </section>
 
-<section id="buy">
-  <div class="wrap">
-    <h2>Як проходить покупка</h2>
-    <p class="sub">Мінімум ризику: невелика передоплата, а основну суму платите на пошті, коли побачили комплект.</p>
-    <div class="steps">
-      <div class="step"><h3>Розрахунок</h3><p>Самі відмічаєте прилади в калькуляторі й одразу бачите орієнтовний комплект і ціну. Або пишете нам.</p></div>
-      <div class="step"><h3>Дзвінок</h3><p>Роман уточнює, що має працювати, просить фото щитка й підтверджує, що комплект точно підходить.</p></div>
-      <div class="step"><h3>Доставка</h3><p>Нова пошта по всій Україні. Перевіряєте на відділенні й оплачуєте решту при отриманні.</p></div>
-      <div class="step"><h3>Монтаж</h3><p>По Києву й області наша бригада підключає під ключ до вашого щитка.</p></div>
-    </div>
-  </div>
-</section>
 
 <section style="background:#eef6f2">
   <div class="wrap">
@@ -846,18 +862,6 @@ document.addEventListener('click', function(e){
   </div>
 </section>
 
-<section id="trust">
-  <div class="wrap">
-    <h2>Чому з нами спокійно</h2>
-    <p class="sub">&nbsp;</p>
-    <div class="why">
-      <div class="card"><div class="ico">💳</div><div><h3>Оплата при отриманні</h3><p>Лише невелика передоплата. Основну суму платите на пошті: відкриваєте посилку, перевіряєте й тільки тоді доплачуєте.</p></div></div>
-      <div class="card"><div class="ico">🛡️</div><div><h3>Гарантія</h3><p>На інвертор і акумулятор. Якщо щось не так, вирішуємо питання самі, без вашої біганини.</p></div></div>
-      <div class="card"><div class="ico">🔧</div><div><h3>Своя бригада в Києві</h3><p>Монтаж під ключ: підключення до щитка, налаштування, пояснимо, як користуватись.</p></div></div>
-      <div class="card"><div class="ico">🧮</div><div><h3>Підбір під ваші прилади</h3><p>Не продаємо «найдорожче». Скажемо чесно, якщо вам вистачить меншого комплекту.</p></div></div>
-    </div>
-  </div>
-</section>
 
 <section id="faq" style="background:#eef6f2">
   <div class="wrap" style="max-width:820px">
@@ -997,6 +1001,25 @@ document.addEventListener('click', function(e){
       alert('Не вдалося надіслати. Зателефонуйте нам: +38 099 894 62 86');
     });
   });
+})();
+</script>
+<script>
+// Показуємо спочатку 6 комплектів у наявності, решту (і «Уточнюйте наявність») ховаємо під кнопку
+(function(){
+  function fold(grid, show, label){
+    if(!grid) return;
+    var cards=[].slice.call(grid.children).filter(function(c){return c.classList.contains('kit')});
+    var inS=cards.filter(function(c){return !c.classList.contains('out')}), out=cards.filter(function(c){return c.classList.contains('out')});
+    inS.concat(out).forEach(function(c){grid.appendChild(c)});
+    var hide=inS.slice(show).concat(out);
+    if(!hide.length) return;
+    hide.forEach(function(c){c.classList.add('hid')});
+    var b=document.createElement('button'); b.type='button'; b.className='more-kits';
+    b.textContent=label+' (ще '+hide.length+') ↓';
+    b.onclick=function(){hide.forEach(function(c){c.classList.remove('hid')}); b.remove(); try{window.clarity&&clarity('event','kits_more')}catch(e){}};
+    grid.appendChild(b);
+  }
+  fold(document.querySelector('#kits .kits'), 6, 'Показати всі комплекти');
 })();
 </script>
 <script src="../specs.js"></script>
