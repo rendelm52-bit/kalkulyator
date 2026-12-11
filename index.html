@@ -595,12 +595,16 @@ function renderDevices(){
     }
 
     const qty = document.createElement('input');
-    qty.type = 'number'; qty.id = 'qty_' + d.id; qty.value = '1'; qty.min = '1'; qty.max = '20';
-    qty.addEventListener('input', recalc);
+    qty.type = 'number'; qty.id = 'qty_' + d.id; qty.value = '1'; qty.min = '1'; qty.max = String(QTY_MAX);
+    qty.inputMode = 'numeric';
+    qty.addEventListener('input', () => { capInput(qty, QTY_MAX); recalc(); });
+    qty.addEventListener('change', () => { fixInput(qty, 1, QTY_MAX, 1); recalc(); });
 
     const watt = document.createElement('input');
-    watt.type = 'number'; watt.id = 'watt_' + d.id; watt.value = String(d.watt); watt.min = '1';
-    watt.addEventListener('input', recalc);
+    watt.type = 'number'; watt.id = 'watt_' + d.id; watt.value = String(d.watt); watt.min = '1'; watt.max = String(WATT_MAX);
+    watt.inputMode = 'numeric';
+    watt.addEventListener('input', () => { capInput(watt, WATT_MAX); recalc(); });
+    watt.addEventListener('change', () => { fixInput(watt, 1, WATT_MAX, d.watt); recalc(); });
 
     row.appendChild(chk); row.appendChild(label); row.appendChild(qty); row.appendChild(watt);
     list.appendChild(row);
@@ -612,6 +616,16 @@ function renderDevices(){
   more.addEventListener('click', () => { list.classList.add('show-all'); more.remove(); track('more_devices'); markActed(); });
   list.after(more);
 }
+
+// Ліміти полів приладів: щоб випадково вписаний номер телефону не ламав розрахунок
+const QTY_MAX = 20, WATT_MAX = 5000;
+function clampNum(v, min, max, def){
+  const n = Math.round(parseFloat(v));
+  if(!isFinite(n) || n < min) return def;
+  return Math.min(n, max);
+}
+function capInput(el, max){ if(parseFloat(el.value) > max) el.value = String(max); }
+function fixInput(el, min, max, def){ el.value = String(clampNum(el.value, min, max, def)); }
 
 function roundUpToStep(value, step){ return Math.ceil(value / step) * step; }
 function nearestInverterSize(watts){
@@ -628,8 +642,8 @@ function recalc(){
     const chk = document.getElementById('chk_' + d.id);
     if(!chk || !chk.checked) return;
     hasSelection = true;
-    const qty = parseFloat(document.getElementById('qty_' + d.id).value) || 1;
-    const watt = parseFloat(document.getElementById('watt_' + d.id).value) || d.watt;
+    const qty = clampNum(document.getElementById('qty_' + d.id).value, 1, QTY_MAX, 1);
+    const watt = clampNum(document.getElementById('watt_' + d.id).value, 1, WATT_MAX, d.watt);
     const power = qty * watt;
     totalRunning += power;
     totalAvg += power * (d.duty ?? 1);
