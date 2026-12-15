@@ -215,7 +215,7 @@ fbq('track', 'PageView');
       <h1><em>Світло зникло?</em>А у вас усе працює.</h1>
       <ul><li>Оплата при отриманні</li><li>Гарантія</li><li>Монтаж по Києву</li></ul>
       <div class="from">від 24 090 грн</div>
-      <div class="from-parts">Інвертори окремо від 20 590 · АКБ від 11 790 грн</div>
+      <div class="from-parts">Інвертори окремо від 18 990 · АКБ від 10 390 грн</div>
     </div>
     <img src="img/kit-anenji-srne.jpg" alt="Інвертор Anenji з акумулятором SRNE LiFePO4">
   </div>
@@ -381,7 +381,7 @@ const KITS = [
   {name:'GSIKE Power 4,2 кВт + АКБ ZOD 24 В 2,56 кВт·год', inverter_w:4200, battery_wh:2560, price:37490,
    for:'Квартира: світло, холодильник, котел, ноутбук', out:true,
    photos:['img/kit-gsike42-zod.jpg']},
-  {name:'Aninerel 6,2 кВт + АКБ CFE 5,12 кВт·год', inverter_w:6200, battery_wh:5120, price:59990,
+  {name:'Aninerel 6,2 кВт + АКБ CFE 5,12 кВт·год', inverter_w:6200, battery_wh:5120, price:56990,
    for:'Квартира або будинок з котлом', tag:'Новинка',
    photos:['img/kit-aninerel62-cfe.jpg','img/p-aninerel62.jpg','img/scheme-aninerel62.jpg','img/aninerel62-views.jpg','img/p-cfe-battery.jpg','img/cfe-size.jpg']},
   {name:'Aninerel 11 кВт + АКБ CFE 5,12 кВт·год', inverter_w:11000, battery_wh:5120, price:70990,
@@ -393,13 +393,13 @@ const KITS = [
   {name:'Aninerel 11 кВт + 2 АКБ CFE 10,24 кВт·год', inverter_w:11000, battery_wh:10240, price:100990,
    for:'Великий будинок: усе й надовго', tag:'Новинка',
    photos:['img/kit-aninerel11-2cfe.jpg','img/aninerel-specs.jpg','img/scheme-aninerel.jpg','img/cfe-stack.jpg']},
-  {name:'Aninerel 6,2 кВт + настінна АКБ ARPT 5,12 кВт·год', inverter_w:6200, battery_wh:5120, price:66990,
+  {name:'Aninerel 6,2 кВт + настінна АКБ ARPT 5,12 кВт·год', inverter_w:6200, battery_wh:5120, price:59990,
    for:'Квартира або будинок, акумулятор на стіні', tag:'Новинка',
    photos:['img/kit-aninerel62-arpt.jpg','img/p-aninerel62.jpg','img/scheme-aninerel62.jpg','img/p-arpt.jpg','img/arpt-size.jpg']},
   {name:'Aninerel 11 кВт + настінна АКБ ARPT 5,12 кВт·год', inverter_w:11000, battery_wh:5120, price:75990,
    for:'Будинок з насосом, кондиціонером, бойлером', tag:'Новинка',
    photos:['img/kit-aninerel11-arpt.jpg','img/aninerel-specs.jpg','img/scheme-aninerel.jpg','img/p-arpt.jpg','img/arpt-size.jpg']},
-  {name:'Aninerel 6,2 кВт + 2 настінні АКБ ARPT 10,24 кВт·год', inverter_w:6200, battery_wh:10240, price:101990,
+  {name:'Aninerel 6,2 кВт + 2 настінні АКБ ARPT 10,24 кВт·год', inverter_w:6200, battery_wh:10240, price:99990,
    for:'Довгі відключення: будинок, невеликий бізнес', tag:'Новинка',
    photos:['img/kit-aninerel62-2arpt.jpg','img/p-aninerel62.jpg','img/scheme-aninerel62.jpg','img/p-arpt.jpg','img/arpt-size.jpg']},
   {name:'Aninerel 11 кВт + 2 настінні АКБ ARPT 10,24 кВт·год', inverter_w:11000, battery_wh:10240, price:106990,
@@ -438,14 +438,15 @@ const INVERTERS = [
   {name:'Інвертор Daxtromn 6,2 кВт, 48 В', inverter_w:6200, price:19590, photos:['img/p-daxtromn62.jpg'], out:true},
   {name:'Інвертор Anern 6,5 кВт, 48 В', inverter_w:6500, price:20490, photos:['img/p-anern65.jpg'], out:true},
   {name:'Інвертор Datouboss 6,2 кВт, 48 В', inverter_w:6200, price:23000, photos:['img/p-datouboss62.jpg','img/datouboss-specs.jpg','img/scheme-datouboss.jpg','img/datouboss-features.jpg'], out:true},
-  {name:'Інвертор Aninerel 6,2 кВт, 48 В', inverter_w:6200, price:20590, photos:['img/p-aninerel62.jpg','img/aninerel62-views.jpg','img/scheme-aninerel62.jpg']},
+  {name:'Інвертор Aninerel 6,2 кВт, 48 В', inverter_w:6200, price:18990, photos:['img/p-aninerel62.jpg','img/aninerel62-views.jpg','img/scheme-aninerel62.jpg']},
   {name:'Інвертор Aninerel 11 кВт, 48 В', inverter_w:11000, price:31990, photos:['img/p-aninerel11.jpg']},
 ];
 const BATTERIES = [
   // для 24 В інверторів — пара 12,8 В; для 48 В — CFE або SRNE 51,2 В (можна кілька)
-  {name:'2 × АКБ Powinver LiFePO4 12,8 В 100 А·год (для 24 В)', battery_wh:2560, price:23580, photos:['img/powinver-battery.jpg']},
-  {name:'2 × АКБ Daxtromn HBA LiFePO4 12,8 В 100 А·год (для 24 В)', battery_wh:2560, price:23780, photos:['img/p-daxtromn-hba.jpg']},
+  {name:'2 × АКБ Powinver LiFePO4 12,8 В 100 А·год (для 24 В)', battery_wh:2560, price:21180, photos:['img/powinver-battery.jpg']},
+  {name:'2 × АКБ Daxtromn HBA LiFePO4 12,8 В 100 А·год (для 24 В)', battery_wh:2560, price:21180, photos:['img/p-daxtromn-hba.jpg']},
   {name:'2 × АКБ EverExceed LiFePO4 12,8 В 100 А·год (для 24 В)', battery_wh:2560, price:24180, photos:['img/p-everexceed.jpg'], out:true},
+  {name:'АКБ Yulongne LiFePO4 25,6 В 100 А·год, Bluetooth, один на 24 В', battery_wh:2560, price:20980, photos:['img/p-yulongne24.jpg','img/yulongne24-size.jpg','img/yulongne24-app.jpg','img/yulongne24-bms.jpg'], tag:'Новинка'},
   {name:'АКБ ZOD LiFePO4 25,6 В 100 А·год, один на 24 В', battery_wh:2560, price:18990, photos:['img/p-zod24.jpg','img/zod24-label.jpg'], out:true},
   {name:'2 × АКБ ZeroEra LiFePO4 12,8 В 100 А·год (для 24 В)', battery_wh:2560, price:24780, photos:['img/p-zeroera.jpg'], out:true},
   {name:'2 × АКБ Idzlldi LiFePO4 12,8 В 150 А·год (для 24 В)', battery_wh:3840, price:29980, photos:['img/p-idzlldi150.jpg','img/idzlldi-specs.jpg','img/idzlldi-vs.jpg'], out:true},
