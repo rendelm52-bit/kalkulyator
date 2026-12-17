@@ -171,6 +171,8 @@ fbq('track', 'PageView');
   .about-links{display:flex; gap:8px; flex-wrap:wrap}
   .about-links a{flex:1 1 140px; text-align:center; text-decoration:none; border:1px solid var(--accent-2); color:var(--accent-2); border-radius:8px; padding:10px; font-size:14px; font-weight:600}
   .field input.need{outline:2px solid #ff5a5a}
+  .field input.flash{animation:phoneFlash 1.6s ease 0.4s 2}
+  @keyframes phoneFlash{50%{box-shadow:0 0 0 4px var(--accent); border-color:var(--accent)}}
   .send-bar{
     position:fixed; left:0; right:0; bottom:0;
     padding:12px 14px calc(12px + env(safe-area-inset-bottom));
@@ -854,7 +856,7 @@ document.getElementById('resultsBody').addEventListener('click', (e) => {
   track('lock_click');
   markActed();
   document.getElementById('contactsSection').scrollIntoView({ behavior:'smooth', block:'center' });
-  setTimeout(() => autoFocusPhone(), 400);
+  flashPhone();
 });
 
 document.getElementById('havePills').addEventListener('click', (e) => {
@@ -992,7 +994,7 @@ document.getElementById('kitsRow').addEventListener('click', (e) => {
   const sec = document.getElementById('contactsSection');
   sec.querySelector('.contact-note').textContent = `Ви обрали: ${chosenKit.name}. Залиште номер — Роман передзвонить за 15–30 хвилин, підтвердить наявність і зафіксує ціну на 3 дні.`;
   sec.scrollIntoView({ behavior:'smooth', block:'center' });
-  setTimeout(() => autoFocusPhone(), 400);
+  flashPhone();
 });
 
 // Тап по фото — відкриваємо на весь екран
@@ -1018,6 +1020,9 @@ document.querySelectorAll('[data-track]').forEach(a => a.addEventListener('click
 }));
 // phone_focus — людина сама тапнула в поле; phone_autofocus — ми поставили курсор після «Хочу цей» / кнопки без номера
 let phoneAuto = false;
+// Після «Хочу цей» / «Зафіксувати ціну» не відкриваємо клавіатуру силоміць (у Facebook на Android сторінка стрибала → «мертві» кліки),
+// а лише підсвічуємо поле телефону й кнопку під ним
+function flashPhone(){ const f = document.getElementById('userPhone'); f.classList.remove('flash'); void f.offsetWidth; f.classList.add('flash'); }
 function autoFocusPhone(){ phoneAuto = true; document.getElementById('userPhone').focus(); setTimeout(() => phoneAuto = false, 300); }
 document.getElementById('userPhone').addEventListener('focus', () => { track(phoneAuto ? 'phone_autofocus' : 'phone_focus', true); markActed(); });
 document.getElementById('userPhone').addEventListener('input', e => {
