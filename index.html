@@ -854,7 +854,7 @@ document.getElementById('resultsBody').addEventListener('click', (e) => {
   track('lock_click');
   markActed();
   document.getElementById('contactsSection').scrollIntoView({ behavior:'smooth', block:'center' });
-  setTimeout(() => document.getElementById('userPhone').focus(), 400);
+  setTimeout(() => autoFocusPhone(), 400);
 });
 
 document.getElementById('havePills').addEventListener('click', (e) => {
@@ -909,7 +909,7 @@ function sendLead(fromForm){
     const ph = document.getElementById('userPhone');
     sec.scrollIntoView({ behavior:'smooth', block:'center' });
     ph.classList.add('need');
-    setTimeout(() => ph.focus(), 400);
+    setTimeout(() => autoFocusPhone(), 400);
     return;
   }
   track(fromForm ? 'form_submit' : 'call_submit');
@@ -992,7 +992,7 @@ document.getElementById('kitsRow').addEventListener('click', (e) => {
   const sec = document.getElementById('contactsSection');
   sec.querySelector('.contact-note').textContent = `Ви обрали: ${chosenKit.name}. Залиште номер — Роман передзвонить за 15–30 хвилин, підтвердить наявність і зафіксує ціну на 3 дні.`;
   sec.scrollIntoView({ behavior:'smooth', block:'center' });
-  setTimeout(() => document.getElementById('userPhone').focus(), 400);
+  setTimeout(() => autoFocusPhone(), 400);
 });
 
 // Тап по фото — відкриваємо на весь екран
@@ -1016,7 +1016,10 @@ document.querySelectorAll('[data-track]').forEach(a => a.addEventListener('click
   // Написати в Telegram — це теж контакт, як кнопки месенджерів на сайті
   if(a.dataset.track === 'tg_click') try { if(window.fbq) fbq('track', 'Contact'); } catch(e){}
 }));
-document.getElementById('userPhone').addEventListener('focus', () => { track('phone_focus', true); markActed(); });
+// phone_focus — людина сама тапнула в поле; phone_autofocus — ми поставили курсор після «Хочу цей» / кнопки без номера
+let phoneAuto = false;
+function autoFocusPhone(){ phoneAuto = true; document.getElementById('userPhone').focus(); setTimeout(() => phoneAuto = false, 300); }
+document.getElementById('userPhone').addEventListener('focus', () => { track(phoneAuto ? 'phone_autofocus' : 'phone_focus', true); markActed(); });
 document.getElementById('userPhone').addEventListener('input', e => {
   e.target.classList.remove('need');
   if((e.target.value.match(/\d/g) || []).length >= 3) fireSerious('phone');
