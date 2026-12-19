@@ -83,6 +83,8 @@ fbq('track', 'PageView');
     text-align:center; cursor:pointer; user-select:none;
   }
   .have-note{margin:8px 0 0; font-size:13px; color:var(--text-dim);}
+  .have-note a{color:var(--accent-2); font-weight:700}
+  .akb-link{display:block; margin:10px 0; padding:10px 12px; border-radius:12px; border:2px solid var(--accent-2); color:var(--accent-2); font-weight:700; text-align:center; text-decoration:none}
   .pill.active{border-color: var(--accent); color: var(--accent); background: rgba(255,176,32,0.08);}
   input[type="range"]{width:100%; accent-color: var(--accent);}
   .range-value{color:var(--accent); font-weight:650;}
@@ -571,6 +573,10 @@ function askBtns(q){
     </div></div>`;
 }
 document.addEventListener('click', (e) => {
+  const ak = e.target.closest && e.target.closest('[data-akb]');
+  if(ak){ track('akb_click_' + ak.dataset.akb); markActed(); fireSerious('akb'); }
+});
+document.addEventListener('click', (e) => {
   const sl = e.target.closest && e.target.closest('[data-site]');
   if(sl){ track('site_click'); track('site_' + sl.dataset.site); markActed(); fireSerious('site'); }
 });
@@ -719,6 +725,7 @@ function recalc(){
       <div class="kit-note">${have === 'inverter'
         ? `З вашим інвертором прилади пропрацюють близько ${kitHours.toLocaleString('uk-UA')} год без світла. Яку напругу (24 чи 48 В) підтримує ваш інвертор, уточнимо на дзвінку.`
         : `Потужності вистачить на всі ваші прилади. Інвертор на 48 В; якщо ваш акумулятор 12 чи 24 В, підберемо інший варіант на дзвінку.`} Оплата при отриманні.</div>
+      ${have === 'inverter' ? `<a class="akb-link" href="akb/?src=calc_result" data-akb="result">🔋 Усі акумулятори 12 і 24 В з цінами й наявністю →</a>` : ''}
       ${cheap ? `<div class="cheaper">💡 Дешевше: ${cheap.name} — <b>${cheap.price.toLocaleString('uk-UA')} грн</b>, але прилади пропрацюють лише ≈${cheapHours.toLocaleString('uk-UA')} год.</div>` : ''}
       <div class="works">${devicesShort.map(n => `<span>✓ ${n}</span>`).join('')}</div>
       ${proNote()}
@@ -869,7 +876,7 @@ document.getElementById('havePills').addEventListener('click', (e) => {
   have = pill.dataset.have;
   const note = document.getElementById('haveNote');
   note.hidden = have === 'none';
-  note.textContent = have === 'inverter' ? 'Добре, підберемо лише акумулятор під ваші прилади й години.'
+  note.innerHTML = have === 'inverter' ? 'Добре, підберемо лише акумулятор під ваші прилади й години. Або <a href="akb/?src=calc_have" data-akb="have">подивіться всі акумулятори з цінами →</a>'
                    : have === 'battery' ? 'Добре, підберемо лише інвертор під ваші прилади.' : '';
   track('have_' + have);
   markActed();

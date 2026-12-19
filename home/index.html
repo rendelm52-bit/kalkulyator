@@ -130,6 +130,7 @@
   .kit .specs ul{display:block; margin:0 0 4px; font-size:13.5px}
   .parts-link{margin:12px 0 0; font-size:15px; color:var(--ink-2)} .parts-link a{color:var(--brand); font-weight:700}
   .parts-h{margin:28px 0 14px; font-size:21px; text-align:center}
+  .akb-banner{display:block; margin:0 auto 18px; max-width:640px; padding:14px 16px; border-radius:14px; background:#e7f8f3; border:2px solid var(--brand); color:var(--ink); text-decoration:none; text-align:center} .akb-banner b{display:block; font-size:17px; color:var(--brand); margin-bottom:4px} .akb-banner span{font-size:14px; color:var(--ink-2)}
   .parts-note{margin:18px auto 0; max-width:760px; text-align:center; font-size:14.5px; color:var(--ink-2)}
   @media (max-width:900px){ .kits{grid-template-columns:1fr; max-width:460px; margin:0 auto} }
   @media (max-width:900px){ .kits.parts{grid-template-columns:1fr 1fr; gap:12px; max-width:none} .parts .kit .body{padding:12px} .parts .kit h3{font-size:15px} .parts .kit ul{display:none} .parts .kit .fits{font-size:12px} .parts .kit .price{font-size:19px} .parts .kit .btn{padding:10px 8px; font-size:14px} }
@@ -212,6 +213,10 @@ fbq('track', 'PageView');
   });
 })();
 document.addEventListener('click', function(e){
+  var k = e.target.closest && e.target.closest('[data-akb]');
+  if(k){ try { if(window.clarity) clarity('event', 'akb_from_site_' + k.dataset.akb); } catch(_){} }
+});
+document.addEventListener('click', function(e){
   var a = e.target.closest && e.target.closest('a[href*="t.me/ibp2026_bot"]');
   if(a && window.fbq) fbq('track', 'Contact');
   var c = e.target.closest && e.target.closest('a[href^="tel:"],a[href^="viber:"],a[href*="wa.me/"],a[href*="t.me/+"]');
@@ -249,6 +254,7 @@ document.addEventListener('click', function(e){
       <a href="#how">Як це працює</a>
       <a href="#kits">Комплекти</a>
       <a href="#parts">Інвертори й АКБ</a>
+      <a href="../akb/?src=site_nav" data-akb="nav">Акумулятори</a>
       <a href="#buy">Як купити</a>
       <a href="#faq">Питання</a>
     </nav>
@@ -268,7 +274,7 @@ document.addEventListener('click', function(e){
         <a class="btn btn-sun" href="../?src=site">🔋 Підібрати комплект самому</a>
         <a class="btn btn-ghost" href="#kits">Подивитись комплекти</a>
       </div>
-      <p class="parts-link">Потрібен лише інвертор чи акумулятор? <a href="#inverters">Інвертори</a> · <a href="#batteries">Акумулятори</a></p>
+      <p class="parts-link">Потрібен лише інвертор чи акумулятор? <a href="#inverters">Інвертори</a> · <a href="../akb/?src=site_hero" data-akb="hero">Акумулятори окремо</a></p>
       <p class="self-hint"><b>Без дзвінків і без номера телефону:</b> відмітьте свої прилади й одразу побачите, який комплект підходить, скільки коштує й скільки годин протримає.</p>
       <div class="trust">
         <span>Оплата при отриманні</span>
@@ -797,6 +803,7 @@ document.addEventListener('click', function(e){
       </div>
     </div>
     <h3 class="parts-h" id="batteries">🔋 Акумулятори LiFePO4</h3>
+    <a class="akb-banner" href="../akb/?src=site_parts" data-akb="parts"><b>🔋 Усі акумулятори 12 і 24 В з цінами</b><span>Yulongne, Powinver, Daxtromn, 200 і 300 А·год, 24 В з Bluetooth. Наявність, порівняння, замовлення з оплатою при отриманні →</span></a>
     <div class="kits parts">
       <div class="kit out">
         <img src="../img/p-cfe-battery.jpg" alt="АКБ CFE LiFePO4 51,2 В 100 А·год з Wi-Fi" loading="lazy">
