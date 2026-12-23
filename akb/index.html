@@ -383,6 +383,31 @@ fbq('track', 'ViewContent', {content_name:'АКБ Yulongne LiFePO4 12,8 В 100 �
       </div>
     </div>
     <div class="m">
+      <img src="../img/p-daxtromn24.jpg" alt="Акумулятор Daxtromn LiFePO4 25,6 В 200 А·год" loading="lazy">
+      <div class="mb">
+        <span class="tag">Новинка · 24 В, 200 А·год</span>
+        <h3>Daxtromn 25,6 В 200 А·год</h3>
+        <span class="stk in">✓ Є в наявності</span>
+        <ul><li><b>5120 Вт·год</b> в одному корпусі</li><li>Для 24 В інвертора вистачає одного</li><li>Струм 100 А, пік 200 А, IP65</li></ul>
+        <div class="hrs">Холодильник + роутер + світло: <b>≈28 год</b></div>
+        <div class="mp">32 990 ₴<small>один замість чотирьох по 12 В 100 А·год</small></div>
+        <button class="btn btn-primary" type="button" data-m="dax24">Замовити Daxtromn 24 В</button>
+        <details><summary>Усі характеристики і фото</summary>
+          <div class="gal"><img src="../img/daxtromn24-specs.jpg" alt="Характеристики Daxtromn 24 В" loading="lazy"><img src="../img/daxtromn24-size.jpg" alt="Розміри Daxtromn 24 В" loading="lazy"><img src="../img/daxtromn24-benefits.jpg" alt="Переваги Daxtromn 24 В" loading="lazy"></div>
+          <table class="spec">
+            <tr><td>Модель</td><td>HBA-25.6V-200-L</td></tr>
+            <tr><td>Напруга / ємність</td><td>25,6 В / 200 А·год</td></tr>
+            <tr><td>Енергія</td><td>5120 Вт·год</td></tr>
+            <tr><td>Ресурс</td><td>не менше 3500 циклів</td></tr>
+            <tr><td>Струм</td><td>робочий 100 А, пік 200 А</td></tr>
+            <tr><td>Напруга заряду</td><td>29,2 В</td></tr>
+            <tr><td>Захист</td><td>IP65, паралельне з'єднання підтримується</td></tr>
+            <tr><td>Розміри, вага</td><td>58 × 30 × 31,5 см, 37,5 кг</td></tr>
+          </table>
+        </details>
+      </div>
+    </div>
+    <div class="m">
       <img src="../img/p-supcelion.jpg" alt="Акумулятор Supcelion LiFePO4 12,8 В 100 А·год" loading="lazy">
       <div class="mb">
         <span class="tag">Bluetooth</span>
@@ -609,6 +634,7 @@ fbq('track', 'ViewContent', {content_name:'АКБ Yulongne LiFePO4 12,8 В 100 �
         <button type="button" class="mod" data-m="idz300"><b>Idzlldi 300 А·год</b>22 240 ₴ · є</button>
         <button type="button" class="mod" data-m="everexceed"><b>EverExceed 100 А·год</b>12 340 ₴ · уточн.</button>
         <button type="button" class="mod" data-m="kepworth"><b>Kepworth Mini 100 А·год</b>10 640 ₴ · є</button>
+        <button type="button" class="mod" data-m="dax24"><b>Daxtromn 24 В 200 А·год</b>32 990 ₴ · є</button>
         <button type="button" class="mod" data-m="supcelion"><b>Supcelion 100 А·год</b>10 640 ₴ · уточн.</button>
         <button type="button" class="mod" data-m="zod"><b>ZOD 24 В 100 А·год</b>18 990 ₴ · уточн.</button>
         <button type="button" class="mod" data-m="idzlldi"><b>Idzlldi 150 А·год</b>15 240 ₴ · уточн.</button>
@@ -657,6 +683,7 @@ fbq('track', 'ViewContent', {content_name:'АКБ Yulongne LiFePO4 12,8 В 100 �
     everexceed: { price: 12340, name: 'АКБ EverExceed LDP12-100 LiFePO4 12,8 В 100 А·год' },
     kepworth: { price: 10640, name: 'АКБ Kepworth Mini LiFePO4 12,8 В 100 А·год' },
     supcelion: { price: 10640, name: 'АКБ Supcelion LiFePO4 12,8 В 100 А·год' },
+    dax24: { price: 32990, disc: 0, name: 'АКБ Daxtromn LiFePO4 25,6 В 200 А·год' },
     yul24: { price: 20980, disc: 0, name: 'АКБ Yulongne LiFePO4 25,6 В 100 А·год, Bluetooth' },
     dumfume: { price: 19240, name: 'АКБ Dumfume LiFePO4 12,8 В 200 А·год' },
     idz300: { price: 22240, name: 'АКБ Idzlldi LiFePO4 12,8 В 300 А·год' },
@@ -681,6 +708,7 @@ fbq('track', 'ViewContent', {content_name:'АКБ Yulongne LiFePO4 12,8 В 100 �
     document.getElementById('barP').textContent = fmt(total());
     var sv = document.getElementById('save');
     if(CUR === 'zod') sv.textContent = n === 1 ? 'Один ZOD замість пари 12 В: економія 4 590 ₴' : 'ZOD — 18 990 ₴ за шт';
+    else if(CUR === 'dax24') sv.textContent = 'Daxtromn 24 В — 32 990 ₴ за шт, один уже на 24 В';
     else if(CUR === 'yul24') sv.textContent = n === 1 ? 'Один на 24 В замість пари 12 В: економія 200 ₴' : 'Yulongne 24 В — 20 980 ₴ за шт';
     else sv.textContent = n >= 2 ? 'Знижка 250 ₴ з кожного: економія ' + fmt(DISC*n) : 'Від 2 шт — мінус 250 ₴ з кожного';
   }
